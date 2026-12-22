@@ -1,0 +1,8 @@
+.env*
+!.env.example
+.vercel
+.git
+BUILD_CHECKLIST.md
+LEARNING_NOTES.md
+INTERVIEW_PREP.md
+REVIEW_NOTES.md
