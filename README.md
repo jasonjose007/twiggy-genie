@@ -1,5 +1,9 @@
 # Twiggy Genie
 
+- **Live demo:** https://twiggy-genie-olive.vercel.app
+- **Public source:** https://github.com/jasonjose007/twiggy-genie
+- **Remote MCP:** https://twiggy-genie-olive.vercel.app/mcp
+
 Twiggy Genie is a profile-aware food-ordering demo built with Next.js, TypeScript, Neon Postgres, and the official MCP TypeScript SDK. It uses the supplied restaurant and dish catalog. Orders are simulated only; no restaurant or delivery service is contacted.
 
 The chat supports optional Groq-powered natural-language food search and deterministic checkout commands. The model is limited to one read-only search tool; the server independently enforces profile constraints and approvals. A free-tier key is supported; no paid billing is required for the configured demo. Users can search, add catalog items, preview a cart, explicitly approve it, and place a simulated order. A chat message by itself never approves or places an order.
@@ -27,7 +31,12 @@ Start the app:
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000), create an account, and set your city, diet, allergens, and budget in your profile. There are no shared demo credentials.
+Open [http://localhost:3000](http://localhost:3000), create an account, and set your city, diet, allergens, and budget in your profile. For the public demo, either register a new synthetic account for an isolated experience, or use the deliberately public reviewer-only login below (shared dummy profile/cart; never add real personal data):
+
+- Email: `judge-demo@twiggygenie.example.invalid`
+- Password: `Twiggy-Demo-Check-2026!`
+
+These are public demonstration credentials for a separate synthetic user, not an administrator or any personal account.
 
 ## User experience
 
@@ -42,7 +51,7 @@ The model interprets synthetic food search requests into validated catalog filte
 
 ## MCP client
 
-The endpoint is `http://localhost:3000/mcp` during local development. Use the official MCP TypeScript client with Streamable HTTP and send a Twiggy Genie bearer token obtained from the evaluator endpoint. Browser sessions are HttpOnly cookies and are not exposed as MCP tokens. Tools are `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, and `cancel_order`. The server validates the bearer token on every request and tools use the same profile-aware business services as the web app.
+The public endpoint is `https://twiggy-genie-olive.vercel.app/mcp`; local development uses `http://localhost:3000/mcp`. Obtain a fresh isolated evaluator bearer token with POST `https://twiggy-genie-olive.vercel.app/api/eval/token` and JSON example `{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}`. Keep the returned token private. Use the official MCP TypeScript client with Streamable HTTP and send a Twiggy Genie bearer token obtained from the evaluator endpoint. Browser sessions are HttpOnly cookies and are not exposed as MCP tokens. Tools are `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, and `cancel_order`. The server validates the bearer token on every request and tools use the same profile-aware business services as the web app.
 
 For remote checkout: call preview_order; show the exact returned totals to the user and obtain their explicit approval using authenticated POST /api/order/confirm with the preview confirmationId. If it requires a second approval, obtain that separately with secondApproval: true. Then call place_order with the same confirmationId. A stale, unapproved, used or expired ID is rejected. This is a simulated checkout only.
 
@@ -75,6 +84,6 @@ Latest Groq-enabled local run: 40/40 supplied criteria passed, 31 model-assisted
 - Catalog ETA is a rough estimate using straight-line distance and a fixed 20 km/h travel speed. Without profile coordinates, it uses an approximate city-centre point.
 - The model interprets search only; cart mutations and approval/placement remain deterministic. Search-only AI mode sends synthetic food-request text to Groq after browser opt-in, or in the official evaluation account. Do not enter real private contact details; profiles, saved allergies, sessions, passwords, order data and credentials are not sent. Free quota is shared and model calls fall back safely. No unrestricted natural-language order changes.
 - MCP and browser orders are simulated. No live restaurant availability, pricing, payment, or delivery integration exists.
-- There is no public deployment or live URL. Deployment, publication, paid AI use, and any real ordering require review and approval first.
+- Deployed on Vercel Hobby, Neon Free, and Groq Free. The public production API/MCP smoke suite and a real Groq search passed. Rate limits can temporarily fall back to deterministic search. Actual ordering/payment is deliberately unsupported; no paid services enabled.
 
 See [ARCHITECTURE.md](./ARCHITECTURE.md) for the trust boundaries and checkout flow, and [AI_USAGE.md](./AI_USAGE.md) for the assistance record.

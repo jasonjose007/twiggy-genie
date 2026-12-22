@@ -43,4 +43,4 @@ MCP exposes the same operations through strict Zod schemas and the same business
 
 Neon is accessed through the server-only SQL client. The migration script is explicit (`--apply`), checks that the database is the isolated `neondb` target, and refuses unknown public tables. `.env.local` is not committed; `.env.example` contains placeholders only.
 
-There is no deployment, public URL, live ordering integration or payment provider. Groq's free tier is configured through a private, expiring server-side key. Deployment and paid services remain gated on user review and approval.
+Public production deployment: https://twiggy-genie-olive.vercel.app, Vercel Hobby. The app has no live ordering integration or payment provider. Groq's free tier is configured through a private, expiring server-side key. Deployment and paid services remain gated on user review and approval.
